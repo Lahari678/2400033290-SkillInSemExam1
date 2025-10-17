@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Theme Toggle</title>
+  </head>
+  <body class="light">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Inline React component -->
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      const ThemeToggle = () => {
+        const [theme, setTheme] = useState("light");
+
+        // Load saved theme on mount
+        useEffect(() => {
+          const savedTheme = localStorage.getItem("theme");
+          if (savedTheme) {
+            setTheme(savedTheme);
+            document.body.className = savedTheme;
+          }
+        }, []);
+
+        const toggleTheme = () => {
+          const newTheme = theme === "light" ? "dark" : "light";
+          setTheme(newTheme);
+          document.body.className = newTheme;
+          localStorage.setItem("theme", newTheme);
+        };
+
+        return (
+          <div style={{ textAlign: "center", marginTop: "100px" }}>
+            <h1>{theme === "light" ? "Light Mode ☀️" : "Dark Mode  🌛"}</h1>
+            <button
+              onClick={toggleTheme}
+              style={{
+                padding: "10px 20px",
+                fontSize: "16px",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              Switch to {theme === "light" ? "Dark" : "Light"} Mode
+            </button>
+          </div>
+        );
+      };
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<ThemeToggle />);
+    </script>
+
+    <style>
+      body.light {
+        background-color: #ffffff;
+        color: #000000;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      body.dark {
+        background-color: #121212;
+        color: #ffffff;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+    </style>
+  </body>
+</html>
